@@ -1,0 +1,44 @@
+﻿@model IEnumerable<StudentMvcApp.Entities.DTOs.StudentDto>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Students</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No students available in the database.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Course</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var index = 1;
+                }
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@index</td>
+                        <td>@s.Name</td>
+                        <td>@s.Age</td>
+                        <td>@s.Course</td>
+                    </tr>
+                    index++;
+                }
+            </tbody>
+        </table>
+    }
+</div>
